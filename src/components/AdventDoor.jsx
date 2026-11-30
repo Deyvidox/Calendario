@@ -2,6 +2,17 @@ import React, { useState } from 'react';
 import { Heart, Lock, Sparkles } from 'lucide-react';
 import { DoorMotifIcon } from './RomanticMotifs';
 import { CATEGORY_LABELS } from '../data/adventDays';
+import { adventConfig } from '../config/adventConfig';
+
+const WEEKDAY_NAMES = [
+  'Domingo',
+  'Lunes',
+  'Martes',
+  'Miércoles',
+  'Jueves',
+  'Viernes',
+  'Sábado',
+];
 
 export function AdventDoor({
   dayData,
@@ -12,11 +23,14 @@ export function AdventDoor({
   onLockedClick,
 }) {
   const [isShaking, setIsShaking] = useState(false);
-  const { day, palette, motif, title, type } = dayData;
+  const { day, palette, motif, title, type, variant } = dayData;
   const { isUnlocked, isToday, daysUntilUnlock } = availability;
 
   const formattedDay = String(day).padStart(2, '0');
   const isFinale = day === 24;
+  const isTwelve = variant === 'twelve';
+  const weekdayName =
+    WEEKDAY_NAMES[new Date(adventConfig.targetYear, adventConfig.targetMonth, day).getDay()];
 
   const handleClick = () => {
     if (!isUnlocked) {
@@ -36,6 +50,7 @@ export function AdventDoor({
         'advent-door',
         `advent-door--${palette}`,
         isFinale ? 'advent-door--finale' : '',
+        isTwelve ? 'advent-door--twelve' : '',
         isUnlocked ? 'is-unlocked' : 'is-locked',
         isOpened ? 'is-opened' : '',
         isToday ? 'is-today' : '',
@@ -57,6 +72,8 @@ export function AdventDoor({
         <span className="door-month-tag">DIC</span>
 
         <div className="door-badges">
+          <span className="door-weekday-tag">{weekdayName}</span>
+
           {isFavorite && (
             <span className="door-fav-badge" title="En tus favoritos">
               <Heart size={12} fill="currentColor" />

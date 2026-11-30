@@ -22,4 +22,7 @@ export const adventConfig = {
 
   // Bloqueo por fecha ACTIVO: cada sobre se desbloquea el día correspondiente de diciembre
   enforceDateLock: true,
+
+  // Menú de diseñador para previsualizar y probar todos los sobres (ponlo en false antes de publicar)
+  showDesignerMenu: false,
 };

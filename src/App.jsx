@@ -1,6 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Heart, Sparkles } from 'lucide-react';
+import {
+  Heart,
+  LockOpen,
+  MailOpen,
+  RotateCcw,
+  SlidersHorizontal,
+  Sparkles,
+} from 'lucide-react';
 import { adventConfig } from './config/adventConfig';
 import { adventDays } from './data/adventDays';
 import { getDayAvailability, getLockedMessage } from './utils/dateValidation';
@@ -38,6 +45,10 @@ export default function App() {
   const [redeemedDays, setRedeemedDays] = useState(() => readStoredList(STORAGE_KEYS.redeemed));
 
   const [filterMode, setFilterMode] = useState('all');
+
+  // Modo diseñador para previsualizar todos los días
+  const [isDesignerOpen, setIsDesignerOpen] = useState(false);
+  const [unlockAllPreview, setUnlockAllPreview] = useState(false);
 
   // Modal activo
   const [selectedDayNum, setSelectedDayNum] = useState(null);
@@ -81,13 +92,13 @@ export default function App() {
     return adventDays.map((dayData) => {
       const availability = getDayAvailability(dayData.day, {
         referenceDate,
-        enforceDateLock: adventConfig.enforceDateLock,
+        enforceDateLock: unlockAllPreview ? false : adventConfig.enforceDateLock,
         targetYear: adventConfig.targetYear,
         targetMonth: adventConfig.targetMonth,
       });
       return { dayData, availability };
     });
-  }, [referenceDate]);
+  }, [referenceDate, unlockAllPreview]);
 
   const visibleDays = useMemo(() => {
     if (filterMode === 'favorites') {
@@ -150,6 +161,20 @@ export default function App() {
     }
   };
 
+  const handleOpenAllDays = () => {
+    setUnlockAllPreview(true);
+    setOpenedDays(adventDays.map((d) => d.day));
+    setToastMessage('Todos los días desbloqueados y marcados como abiertos.');
+  };
+
+  const handleResetProgress = () => {
+    setOpenedDays([]);
+    setFavoriteDays([]);
+    setRedeemedDays([]);
+    setSelectedDayNum(null);
+    setToastMessage('Progreso reiniciado (sobres listos para abrir desde cero).');
+  };
+
   if (!hasEntered) {
     return (
       <div className="app-entrance-root">
@@ -163,6 +188,52 @@ export default function App() {
       <SnowfallBackdrop />
 
       <main className="calendar-container">
+        {adventConfig.showDesignerMenu && (
+          <aside className="designer-bar" aria-label="Menú de diseñador">
+            <button
+              type="button"
+              className={`designer-toggle-btn ${isDesignerOpen ? 'is-open' : ''}`}
+              onClick={() => setIsDesignerOpen((prev) => !prev)}
+            >
+              <SlidersHorizontal size={14} />
+              <span>Menú diseñador</span>
+            </button>
+
+            {isDesignerOpen && (
+              <div className="designer-actions">
+                <button
+                  type="button"
+                  className={`designer-action-btn ${unlockAllPreview ? 'is-active' : ''}`}
+                  onClick={() => setUnlockAllPreview((prev) => !prev)}
+                >
+                  <LockOpen size={14} />
+                  <span>
+                    {unlockAllPreview ? 'Bloqueo por fecha: OFF' : 'Desbloquear todos'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  className="designer-action-btn"
+                  onClick={handleOpenAllDays}
+                >
+                  <MailOpen size={14} />
+                  <span>Abrir todos (24)</span>
+                </button>
+
+                <button
+                  type="button"
+                  className="designer-action-btn"
+                  onClick={handleResetProgress}
+                >
+                  <RotateCcw size={14} />
+                  <span>Reiniciar sobres</span>
+                </button>
+              </div>
+            )}
+          </aside>
+        )}
+
         <CalendarHeader
           config={adventConfig}
           openedCount={openedDays.length}

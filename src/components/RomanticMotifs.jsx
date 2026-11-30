@@ -190,6 +190,42 @@ export function FestiveSprigSvg({ className = '' }) {
   );
 }
 
+export function TwelveHeartSvg({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      className={className}
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      {/* Halo sutil exterior */}
+      <path
+        d="M24 41.5C24 41.5 7.5 31 7.5 18.8C7.5 13.4 11.7 9.5 16.8 9.5C20.1 9.5 22.8 11.2 24 13.6C25.2 11.2 27.9 9.5 31.2 9.5C36.3 9.5 40.5 13.4 40.5 18.8C40.5 31 24 41.5 24 41.5Z"
+        stroke="#8C5872"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        fill="rgba(166, 108, 134, 0.14)"
+      />
+      {/* Trazo interior geométrico */}
+      <path
+        d="M24 36.2C24 36.2 12 28.4 12 19.2C12 15.8 14.6 13.3 17.8 13.3C20.2 13.3 22.3 14.8 24 17.1C25.7 14.8 27.8 13.3 30.2 13.3C33.4 13.3 36 15.8 36 19.2C36 28.4 24 36.2 24 36.2Z"
+        stroke="#B38359"
+        strokeWidth="1.2"
+        strokeDasharray="2.5 2"
+      />
+      {/* Destello central de 4 puntas */}
+      <path
+        d="M24 19.5L25.4 23.1L29 24.5L25.4 25.9L24 29.5L22.6 25.9L19 24.5L22.6 23.1L24 19.5Z"
+        fill="#9C6A44"
+      />
+      <circle cx="11" cy="11" r="1.2" fill="#B38359" />
+      <circle cx="37" cy="11" r="1.2" fill="#B38359" />
+    </svg>
+  );
+}
+
 export function OrnamentDivider() {
   return (
     <div className="ornament-divider" aria-hidden="true">
@@ -210,6 +246,8 @@ export function DoorMotifIcon({ motif, className = 'door-motif-icon' }) {
       return <RibbonBowSvg className={className} />;
     case 'mistletoe':
       return <MistletoeSvg className={className} />;
+    case 'twelve-heart':
+      return <TwelveHeartSvg className={className} />;
     case 'heart':
       return <Heart className={className} strokeWidth={1.7} fill="currentColor" />;
     case 'star':
